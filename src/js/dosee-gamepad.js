@@ -95,7 +95,7 @@ class DOSeeGamepad {
         }
 
         // Restore enabled state and apply it (use enable/disable methods)
-        if (parsed.enabled !== undefined) {
+        if (typeof parsed.enabled !== "undefined") {
           const shouldEnable =
             parsed.enabled === true || parsed.enabled === "true";
           doseeLog("info", `DEBUG: Setting enabled to: ${shouldEnable}`);

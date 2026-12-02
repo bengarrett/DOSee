@@ -1010,16 +1010,13 @@ window.Module = null;
    */
   function gamepadevent(resolve) {
     return (gamepadEvent) => {
-      // Check if this is a button press event with button information
-      if (gamepadEvent && gamepadEvent.button !== undefined) {
-        // A button (button 0) or Cross button (also typically button 0) to start
-        // This covers both Xbox (A) and PlayStation (Cross) controllers
-        if (gamepadEvent.button === 0) {
-          // Only allow gamepad start if gamepad support is enabled (default to true if not set)
-          if (window.doseeGamepadEnabled !== false) {
-            doseeLog("info", "Gamepad button pressed to start emulation");
-            resolve();
-          }
+      // A button (button 0) or Cross button (also typically button 0) to start
+      // This covers both Xbox (A) and PlayStation (Cross) controllers
+      if (gamepadEvent?.button === 0) {
+        // Only allow gamepad start if gamepad support is enabled (default to true if not set)
+        if (window.doseeGamepadEnabled !== false) {
+          doseeLog("info", "Gamepad button pressed to start emulation");
+          resolve();
         }
       }
     };

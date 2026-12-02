@@ -9,6 +9,21 @@
 import puppeteer from "puppeteer";
 import config from "./puppeteer.config.mjs";
 import { execSync, spawn } from "child_process";
+import net from "net";
+
+function isPortInUse(port) {
+  return new Promise((resolve) => {
+    const socket = net.createConnection({ port, host: "127.0.0.1" });
+    socket.once("connect", () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.once("error", () => {
+      socket.destroy();
+      resolve(false);
+    });
+  });
+}
 
 // Parse command line arguments
 const args = process.argv.slice(2);
@@ -56,28 +71,35 @@ async function runPuppeteer() {
   try {
     // Build DOSee if needed
     console.log("Building DOSee...");
-    execSync("pnpm run install", { stdio: "inherit" });
+    execSync("pnpm run build", { stdio: "inherit" });
 
-    // Start server
-    console.log(`Starting server on port ${puppeteerConfig.serverPort}...`);
-    const serverProcess = spawn(
-      "npx",
-      [
-        "http-server",
-        puppeteerConfig.buildDir,
-        "--port",
-        puppeteerConfig.serverPort.toString(),
-        "--silent",
-      ],
-      {
-        stdio: "inherit",
-        detached: false,
-      },
-    );
+    // Start server only if port is not already in use
+    let serverProcess = null;
+    if (await isPortInUse(puppeteerConfig.serverPort)) {
+      console.log(
+        `Server already running on port ${puppeteerConfig.serverPort}, reusing it...`,
+      );
+    } else {
+      console.log(`Starting server on port ${puppeteerConfig.serverPort}...`);
+      serverProcess = spawn(
+        "npx",
+        [
+          "http-server",
+          puppeteerConfig.buildDir,
+          "--port",
+          puppeteerConfig.serverPort.toString(),
+          "--silent",
+        ],
+        {
+          stdio: "inherit",
+          detached: false,
+        },
+      );
 
-    // Wait for server to start
-    console.log("Waiting for server to start...");
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+      // Wait for server to start
+      console.log("Waiting for server to start...");
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
 
     // Launch browser
     console.log(`Launching ${browserType}...`);

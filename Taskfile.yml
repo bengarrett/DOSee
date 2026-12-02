@@ -62,10 +62,10 @@ tasks:
 
   # Clean tasks
   clean:
-    desc: Clean build directory.
+    desc: Clean build and tmp directories.
     aliases: [c]
     cmds:
-      - rm -rf {{.BUILD_DIR}}
+      - rm -rf {{.BUILD_DIR}} tmp
       - mkdir -p {{.BUILD_DIR}}
 
   # Format tasks
