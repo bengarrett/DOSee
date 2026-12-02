@@ -13,6 +13,7 @@
   },
   "description": "A DOSBox-based MS-DOS emulator for the web",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "copyfiles": "~2.4.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
@@ -37,7 +38,7 @@
   },
   "scripts": {
     "copy": "npx copyfiles -u 1 src/**/**/* src/**/* src/* build && npx copyup -f tmp/workbox-v7.4.0/workbox-sw.js build/js && npx copyup -f node_modules/mini.css/dist/mini-default.min.css build/css && npx copyup -f node_modules/browserfs/dist/browserfs.min.js node_modules/browserfs-zipfs-extras/dist/browserfs-zipfs-extras.js node_modules/file-saver-fixed/dist/FileSaver.min.js node_modules/canvas-toBlob/canvas-toBlob.js build/js",
-    "install": "npx workbox-cli copyLibraries tmp && npm run copy && npx workbox-cli injectManifest workbox-config.js",
+    "build": "npx workbox-cli copyLibraries tmp && npm run copy && npx workbox-cli injectManifest workbox-config.js",
     "serve": "npx http-server build --port 8086 --gzip --brotli --cors -c-1 --log-ip",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

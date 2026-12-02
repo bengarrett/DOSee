@@ -60,6 +60,7 @@ ls src/dosbox.*
 ```
 
 After successful compilation, you should see:
+
 - dosbox.js - Main emulator JavaScript
 - dosbox.wasm - WebAssembly module
 - dosbox.mem - Memory initialization file (if using sync)
@@ -70,13 +71,14 @@ You can customize the compilation by modifying src/Makefile.am:
 
 #### Common Compiler Flags
 
-Flag | Purpose | Example
-------|---------|---------
-FORCE_FILESYSTEM=1 | Embed filesystem in WASM | -s FORCE_FILESYSTEM=1
-ASSERTIONS=1 | Enable debugging | -s ASSERTIONS=1
-WASM=1 | Optimize for WebAssembly | -s WASM=1
+| Flag               | Purpose                  | Example               |
+| ------------------ | ------------------------ | --------------------- |
+| FORCE_FILESYSTEM=1 | Embed filesystem in WASM | -s FORCE_FILESYSTEM=1 |
+| ASSERTIONS=1       | Enable debugging         | -s ASSERTIONS=1       |
+| WASM=1             | Optimize for WebAssembly | -s WASM=1             |
 
 Example Makefile configuration:
+
 ```makefile
 if WEBASSEMBLY
 dosbox_LDFLAGS += -s WASM=1 -s ASSERTIONS=1 -s FORCE_FILESYSTEM=1
@@ -84,13 +86,14 @@ dosbox_LDFLAGS += -s WASM=1 -s ASSERTIONS=1 -s FORCE_FILESYSTEM=1
 
 #### Configure Options
 
-Option | Effect
---------|--------
---enable-wasm | Optimize for WebAssembly (recommended)
---disable-sync | Disable emterpreter sync (reduces features)
---without-sdl2 | Use SDL1 instead of SDL2
+| Option         | Effect                                      |
+| -------------- | ------------------------------------------- |
+| --enable-wasm  | Optimize for WebAssembly (recommended)      |
+| --disable-sync | Disable emterpreter sync (reduces features) |
+| --without-sdl2 | Use SDL1 instead of SDL2                    |
 
 Example with custom options:
+
 ```bash
 emconfigure ./configure --enable-wasm --disable-sync
 ```
@@ -114,8 +117,8 @@ After obtaining your emulator files (either pre-compiled or self-compiled), upda
 
 ```javascript
 const paths = new Map([
-  ['core', 'your-emulator.js'],      // e.g., 'dosbox-sync.js'
-  ['mem', 'your-emulator.mem'],      // e.g., 'dosbox-sync.mem'
+  ["core", "your-emulator.js"], // e.g., 'dosbox-sync.js'
+  ["mem", "your-emulator.mem"], // e.g., 'dosbox-sync.mem'
   // ... other required paths
 ]);
 ```
@@ -136,6 +139,7 @@ Solution: Try enabling emterpreter sync if disabled
 ## Getting Help
 
 For additional support:
+
 - Check the em-dosbox GitHub repository: https://github.com/dreamlayers/em-dosbox
 - Review Emscripten documentation: https://emscripten.org/docs/
 - Open an issue on the DOSee repository

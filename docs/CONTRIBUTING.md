@@ -1,6 +1,7 @@
 # Contributing to DOSee
 
 **Quick Start:**
+
 ```bash
 git clone https://github.com/bengarrett/DOSee.git
 cd DOSee
@@ -9,6 +10,7 @@ pnpm dev
 ```
 
 **Contribution Guidelines:**
+
 - Fork repository, create feature branch
 - Follow existing code style and patterns
 - Test thoroughly in current browsers (Chrome, Firefox, Edge, Safari)
@@ -17,6 +19,7 @@ pnpm dev
 - **Note:** Contributions may not be accepted if they don't align with project goals
 
 **Reporting Issues:**
+
 - Use GitHub Issues template
 - Include reproduction steps and browser details
 - Be specific about environment and expected behavior

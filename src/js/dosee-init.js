@@ -3,7 +3,7 @@
  * DOSee initialisation
  */
 (async () => {
-  'use strict';
+  "use strict";
 
   // DOSee console logging utility with consistent styling
   const doseeLog = (level, message) => {
@@ -11,13 +11,13 @@
     const prefix = `%cDOSee`;
 
     switch (level) {
-      case 'error':
+      case "error":
         console.error(prefix, styles, message);
         break;
-      case 'warn':
+      case "warn":
         console.warn(prefix, styles, message);
         break;
-      case 'info':
+      case "info":
       default:
         console.log(prefix, styles, message);
     }
@@ -37,12 +37,12 @@
   let gamepadSupport;
   try {
     // Try to import the gamepad module (works with ES modules)
-    gamepadSupport = new (await import('./dosee-gamepad.js')).default();
+    gamepadSupport = new (await import("./dosee-gamepad.js")).default();
     gamepadSupport.init();
-    doseeLog('info', 'Gamepad support initialized');
+    doseeLog("info", "Gamepad support initialized");
   } catch (error) {
     // Fallback for non-module environments or if file doesn't exist
-    doseeLog('warn', 'Gamepad module not available:', error.message);
+    doseeLog("warn", "Gamepad module not available:", error.message);
     gamepadSupport = null;
   }
 
@@ -59,39 +59,39 @@
   // Configure gamepad support
   if (gamepadSupport) {
     // Import gamepad configs for layout detection
-    const { gamepadConfigs } = await import('./dosee-gamepad.js');
+    const { gamepadConfigs } = await import("./dosee-gamepad.js");
 
     // Check if localStorage settings exist
     const hasLocalSettings =
-      localStorage.getItem('doseeGamepadSettings') !== null;
+      localStorage.getItem("doseeGamepadSettings") !== null;
 
     if (hasLocalSettings) {
       // LocalStorage settings exist - they were already loaded in init()
       doseeLog(
-        'info',
-        'Gamepad support using saved settings from localStorage'
+        "info",
+        "Gamepad support using saved settings from localStorage",
       );
 
       // Ensure the gamepad is enabled if the saved setting says it should be
       if (gamepadSupport.enabled) {
         doseeLog(
-          'info',
-          `Gamepad support enabled with ${gamepadSupport.config === gamepadConfigs.xbox ? 'xbox' : 'playstation'} layout (from localStorage)`
+          "info",
+          `Gamepad support enabled with ${gamepadSupport.config === gamepadConfigs.xbox ? "xbox" : "playstation"} layout (from localStorage)`,
         );
       }
     } else {
       doseeLog(
-        'info',
-        'Gamepad support ready - use UI to enable and configure'
+        "info",
+        "Gamepad support ready - use UI to enable and configure",
       );
     }
 
     // Add UI controls for gamepad
     try {
-      const gamepadUIModule = await import('./dosee-gamepad-ui.js');
+      const gamepadUIModule = await import("./dosee-gamepad-ui.js");
       gamepadUIModule.addGamepadUI(gamepadSupport);
     } catch (error) {
-      doseeLog('warn', `Gamepad UI module not available: ${error.message}`);
+      doseeLog("warn", `Gamepad UI module not available: ${error.message}`);
     }
   }
 
@@ -108,11 +108,11 @@
     const filename = config.get(`filename`);
 
     // Early return if filename already set
-    if (filename !== '') return;
+    if (filename !== "") return;
 
     // Validate path exists and is a string
-    if (typeof path !== 'string' || path.length === 0) {
-      doseeLog('warn', 'Invalid or missing path in config');
+    if (typeof path !== "string" || path.length === 0) {
+      doseeLog("warn", "Invalid or missing path in config");
       return;
     }
 
@@ -155,9 +155,9 @@
     if (load !== `true`) {
       if (load !== `false` && load !== ``) {
         doseeLog(
-          'error',
+          "error",
           `Invalid GUS audio configuration value "${load}". ` +
-            `Use "true" to enable or omit/"false"/"" to disable.`
+            `Use "true" to enable or omit/"false"/"" to disable.`,
         );
       }
       return null;
@@ -166,8 +166,8 @@
       `g`,
       DoseeLoader.fetchFile(
         `Gravis UltraSound (GUS) drivers`,
-        `${paths.get(`driveGUS`)}`
-      )
+        `${paths.get(`driveGUS`)}`,
+      ),
     );
   };
 
@@ -185,9 +185,9 @@
   try {
     checks();
   } catch (error) {
-    doseeLog('error', `Initialization failed: ${error.message}`);
+    doseeLog("error", `Initialization failed: ${error.message}`);
     return errorBox(
-      `DOSee cannot start due to missing required configuration.`
+      `DOSee cannot start due to missing required configuration.`,
     );
   }
   extractSave();
@@ -200,7 +200,7 @@
 
     try {
       // Check if empty or missing (valid - use defaults silently)
-      if (typeof resConfig !== 'string' || resConfig.length === 0) {
+      if (typeof resConfig !== "string" || resConfig.length === 0) {
         return defaults;
       }
 
@@ -208,9 +208,9 @@
       const resolutions = resConfig.split(`,`);
       if (resolutions.length !== 2) {
         doseeLog(
-          'error',
+          "error",
           `Invalid resolution format "${resConfig}". ` +
-            `Expected "width,height" (e.g., "640,480" or "800,600").`
+            `Expected "width,height" (e.g., "640,480" or "800,600").`,
         );
         return defaults;
       }
@@ -222,9 +222,9 @@
       // Check for non-numeric values
       if (isNaN(width) || isNaN(height)) {
         doseeLog(
-          'error',
+          "error",
           `Invalid resolution values "${resConfig}". ` +
-            `Width and height must be valid numbers.`
+            `Width and height must be valid numbers.`,
         );
         return defaults;
       }
@@ -232,9 +232,9 @@
       // Check for zero or negative values
       if (width <= 0 || height <= 0) {
         doseeLog(
-          'error',
+          "error",
           `Invalid resolution values "${resConfig}". ` +
-            `Width and height must be positive numbers greater than 0.`
+            `Width and height must be positive numbers greater than 0.`,
         );
         return defaults;
       }
@@ -242,9 +242,9 @@
       // Optional: Prevent unreasonably large resolutions
       if (width > maximum || height > maximum) {
         doseeLog(
-          'error',
+          "error",
           `Unreasonably large resolution "${resConfig}". ` +
-            `Maximum supported resolution is 4096x4096.`
+            `Maximum supported resolution is 4096x4096.`,
         );
         return defaults;
       }
@@ -252,8 +252,8 @@
       return [width, height];
     } catch (error) {
       doseeLog(
-        'error',
-        `Failed to parse resolution "${resConfig}": ${error.message}`
+        "error",
+        `Failed to parse resolution "${resConfig}": ${error.message}`,
       );
       return defaults;
     }
@@ -264,9 +264,9 @@
     if (load !== `true`) {
       if (load !== `false` && load !== ``) {
         doseeLog(
-          'error',
+          "error",
           `Invalid utilities configuration value "${load}". ` +
-            `Use "true" to enable or omit/"false"/"" to disable.`
+            `Use "true" to enable or omit/"false"/"" to disable.`,
         );
       }
       return null;
@@ -274,7 +274,7 @@
     const driveLetter = `u`;
     return DoseeLoader.mountZip(
       driveLetter,
-      DoseeLoader.fetchFile(`DOSee utilities`, `${paths.get(`driveUtils`)}`)
+      DoseeLoader.fetchFile(`DOSee utilities`, `${paths.get(`driveUtils`)}`),
     );
   };
 
@@ -282,7 +282,10 @@
   const canvasSize = () => {
     const canvas = document.getElementById(`doseeCanvas`);
     if (canvas === null) {
-      doseeLog('error', 'Canvas element #doseeCanvas not found. Cannot initialize canvas size.');
+      doseeLog(
+        "error",
+        "Canvas element #doseeCanvas not found. Cannot initialize canvas size.",
+      );
       return;
     }
     canvas.width = nativeResolution()[0];
@@ -304,10 +307,10 @@
         // invalid protocols
         try {
           throw new Error(
-            `DOSee has aborted as it cannot be hosted over the "${url.protocol}" protocol.`
+            `DOSee has aborted as it cannot be hosted over the "${url.protocol}" protocol.`,
           );
         } catch (err) {
-          doseeLog('error', err.message);
+          doseeLog("error", err.message);
         }
         return errorBox(`DOSee cannot run over the ${url.protocol} protocol`);
     }
@@ -323,7 +326,7 @@
 
     // Check if required elements exist
     if (crash === null || error === null || slowLoad === null) {
-      doseeLog('error', 'Required error display elements not found in DOM');
+      doseeLog("error", "Required error display elements not found in DOM");
       return;
     }
 
@@ -343,13 +346,13 @@
   // https://goo.gl/7K7WLu
   if (DOSee.storageAvailable(`local`)) {
     const autoStartItem = localStorage.getItem(`doseeAutoStart`);
-    if (autoStartItem === 'true') {
+    if (autoStartItem === "true") {
       config.set(`start`, true);
     }
     // Note: autoStartItem could be null (first run) or "false" (disabled)
   }
   if (config.get(`start`) === true)
-    doseeLog('info', 'DOSee will launch automatically');
+    doseeLog("info", "DOSee will launch automatically");
 
   // Initialise DOSee
   // Note order of these DoseeLoader values are important and swapping them could cause failures
@@ -364,31 +367,34 @@
       DoseeLoader.locateAdditionalEmulatorJS(locateFiles),
       DoseeLoader.nativeResolution(
         nativeResolution()[0],
-        nativeResolution()[1]
+        nativeResolution()[1],
       ),
       DoseeLoader.mountZip(
         driveC,
         DoseeLoader.fetchFile(
           `'${config.get(`filename`)}'`,
-          `${config.get(`path`)}`
-        )
+          `${config.get(`path`)}`,
+        ),
       ),
       DoseeLoader.mountZip(
         driveConfigs,
         DoseeLoader.fetchFile(
           `DOSee configurations`,
-          `${paths.get(`driveConfigs`)}`
-        )
+          `${paths.get(`driveConfigs`)}`,
+        ),
       ),
       gravisDriver(config.get(`gus`)),
       utilities(config.get(`utils`)),
-      DoseeLoader.startExe(config.get(`exe`))
+      DoseeLoader.startExe(config.get(`exe`)),
     );
 
   // Start DOSee!
   const canvasElement = document.querySelector(`#doseeCanvas`);
   if (canvasElement === null) {
-    doseeLog('error', 'Canvas element #doseeCanvas not found. Cannot initialize emulator.');
+    doseeLog(
+      "error",
+      "Canvas element #doseeCanvas not found. Cannot initialize emulator.",
+    );
     return;
   }
   const emulator = new Emulator(canvasElement, init);
@@ -407,19 +413,22 @@
     let pass = true;
     doseeObjects.forEach((objName) => {
       if (typeof window[objName] === `undefined`) {
-        doseeLog('error', `checking ${objName}, ${typeof window[objName]}`);
+        doseeLog("error", `checking ${objName}, ${typeof window[objName]}`);
         pass = false;
         // Continue loop to check all dependencies for comprehensive debugging
         return;
       }
-      doseeLog('info', `checking ${objName}, ${typeof window[objName]}`);
+      doseeLog("info", `checking ${objName}, ${typeof window[objName]}`);
     });
     if (!pass) {
       // console output
-      doseeLog('error', 'DOSee has aborted as it is missing the above dependencies.');
+      doseeLog(
+        "error",
+        "DOSee has aborted as it is missing the above dependencies.",
+      );
       // error link
       return errorBox(
-        `DOSee cannot load the required dependencies listed the Browser Console.`
+        `DOSee cannot load the required dependencies listed the Browser Console.`,
       );
     }
   });
