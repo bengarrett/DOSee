@@ -21,7 +21,7 @@
     "htmlhint": "^1.9.2",
     "http-server": "^14.1.1",
     "prettier": "^3.10.1",
-    "puppeteer": "^25.19.0",
+    "puppeteer": "^26.3.0",
     "workbox-cli": "~7.4.1"
   },
   "homepage": "https://github.com/bengarrett/DOSee",
